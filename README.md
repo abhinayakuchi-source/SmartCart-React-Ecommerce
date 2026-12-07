@@ -248,13 +248,6 @@ Suggested screenshots:
 | `checkout.png` | Checkout page |
 | `mobile-view.png` | Responsive mobile layout |
 
-Example Markdown:
-
-```markdown
-![SmartCart Homepage](screenshots/home.png)
-![Product Listing](screenshots/products.png)
-![Shopping Cart](screenshots/cart.png)
-![Mobile View](screenshots/mobile-view.png)
 ```
 
 ## 🎯 Learning Outcomes
@@ -275,7 +268,7 @@ Through this project, I gained practical experience in:
 
 AI tools were used as development assistance for understanding concepts, troubleshooting errors, and improving documentation. The application code and functionality were reviewed and tested during development.
 
-## 👩‍💻 Author
+## 👩‍💻 Developed by
 
 **Kuchi Abhinaya**
 
