@@ -1,8 +1,8 @@
 # 🛍️ SmartCart – React E-Commerce Storefront
 
-A responsive and interactive e-commerce storefront built using React. SmartCart integrates the Fake Store API to display product information and provides a user-friendly shopping experience with product browsing, category filtering, search, product details, cart management, and more.
+**SmartCart** is a responsive and interactive e-commerce storefront developed using React.js. It integrates the Fake Store API to retrieve real product data and provides a smooth shopping experience with product browsing, search, category filtering, product details, wishlist, shopping cart, and checkout functionality.
 
-🔗 **Live Demo:** https://smartcart-store.netlify.app/
+🌐 **Live Demo:** https://smartcart-store.netlify.app/
 
 ---
 
@@ -10,43 +10,51 @@ A responsive and interactive e-commerce storefront built using React. SmartCart 
 
 SmartCart is a frontend e-commerce application developed as part of my React development milestone project.
 
-The application retrieves product information from the Fake Store API and presents it through a responsive shopping interface. Users can explore products, view product details, search and filter products, and manage their shopping cart.
+The application retrieves product information dynamically from the Fake Store API and displays it through a responsive shopping interface. Users can explore products, search and filter items, view detailed product information, manage their wishlist, and interact with the shopping cart.
 
-The project focuses on React fundamentals, reusable components, API integration, state management, routing, and responsive UI development.
+The project demonstrates practical implementation of React components, React Hooks, API integration, state management, routing, and responsive web design.
+
+---
 
 ## ✨ Features
 
-### 🛒 Product Browsing
-- Fetches product information dynamically from the Fake Store API.
-- Displays product images, names, prices, and ratings.
-- Provides individual product detail pages.
-- Supports product browsing through category-based navigation.
+### 🛒 Product Management
+- Dynamic product fetching using Fake Store API.
+- Product listing with images, names, prices, and ratings.
+- Individual product details pages.
+- Category-based product browsing.
+- Product information displayed dynamically.
 
 ### 🔎 Search and Filtering
-- Search products by name.
+- Search products by title.
 - Filter products by category.
-- Browse products through category options.
+- Browse products using category options.
 
-### 🛍️ Shopping Cart
-- Add products to the shopping cart.
-- Manage cart items and quantities.
-- View cart details and pricing.
-- Calculate cart totals.
+### 💳 Shopping Cart
+- Add products to cart.
+- Increase and decrease product quantities.
+- Remove products from cart.
+- Calculate item totals and grand total.
+- Display cart item count.
 
 ### ❤️ Wishlist
-- Save products to a wishlist.
-- View and manage saved products.
+- Add products to wishlist.
+- View saved products.
+- Manage wishlist items.
 
-### 💳 Checkout
-- Provides a checkout interface.
-- Includes an order confirmation experience.
+### 📦 Checkout
+- Checkout interface.
+- Order confirmation page.
+- Shopping completion experience.
 
 ### 📱 User Interface
-- Responsive layout.
+- Responsive design.
 - Reusable React components.
-- Navigation between application pages.
-- Loading and error handling for API requests.
+- Interactive navigation.
+- Loading and error handling.
 - User-friendly shopping experience.
+
+---
 
 ## 🧰 Technologies Used
 
@@ -54,50 +62,71 @@ The project focuses on React fundamentals, reusable components, API integration,
 |---|---|
 | React.js | Frontend development |
 | JavaScript (ES6+) | Application logic |
-| HTML5 | Structure |
+| HTML5 | Web page structure |
 | CSS3 | Styling and responsive design |
-| React Router | Page navigation |
-| Context API | Shared application state |
-| Fake Store API | Product data |
-| Fetch API | HTTP requests |
+| React Router DOM | Application navigation |
+| Context API | Shared state management |
+| Fetch API | API requests |
+| Fake Store API | Product data source |
 | Vite | Development and build tool |
-| Git & GitHub | Version control |
-| Netlify | Deployment |
+| Git | Version control |
+| GitHub | Source code hosting |
+| Netlify | Application deployment |
+
+---
 
 ## 🔗 API Integration
 
-SmartCart uses the free Fake Store API to retrieve product and category information.
+SmartCart uses the **Fake Store API**, a free REST API that provides sample e-commerce product data.
 
 **API Base URL:**
-`https://fakestoreapi.com`
 
-### API Endpoints Used
+https://fakestoreapi.com
+
+### API Endpoints
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
-| GET | `/products` | Retrieve all products |
-| GET | `/products?limit=5` | Retrieve a limited number of products |
-| GET | `/products/:id` | Retrieve a product by ID |
-| GET | `/products/categories` | Retrieve available categories |
-| GET | `/products/category/:categoryName` | Retrieve products by category |
+| GET | `/products` | Fetch all products |
+| GET | `/products?limit=5` | Fetch limited products |
+| GET | `/products/:id` | Fetch product by ID |
+| GET | `/products/categories` | Fetch all product categories |
+| GET | `/products/category/:categoryName` | Fetch products by category |
 
-### Product Data
+### Product Data Fields
 
-The API provides:
-- Product ID
-- Product title
-- Price
-- Description
-- Category
-- Image
-- Rating
+The API provides the following product information:
+
+- `id` – Unique product identifier
+- `title` – Product name
+- `price` – Product price
+- `description` – Product description
+- `category` – Product category
+- `image` – Product image URL
+- `rating` – Product rating information
 
 ### API Implementation
 
-The project uses a reusable data layer to handle API requests.
+The project uses a reusable API data layer to manage requests.
 
 ```javascript
 export const API_BASE = 'https://fakestoreapi.com';
+
+async function request(path) {
+  const res = await fetch(`${API_BASE}${path}`);
+
+  if (!res.ok) {
+    throw new Error(`Request failed (${res.status})`);
+  }
+
+  const data = await res.json();
+
+  if (data === null || data === '') {
+    throw new Error('Not found');
+  }
+
+  return data;
+}
 
 export const fetchProducts = (limit) =>
   request(limit ? `/products?limit=${limit}` : '/products');
@@ -112,7 +141,9 @@ export const fetchByCategory = (name) =>
   request(`/products/category/${encodeURIComponent(name)}`);
 ```
 
-**Note:** Product information is retrieved from the API. Cart, wishlist, and order interactions are handled on the frontend; the Fake Store API does not provide persistent real-world order processing.
+**Note:** Product information is fetched from the Fake Store API. Shopping cart, wishlist, and checkout interactions are handled on the frontend. The Fake Store API does not provide persistent real-world order processing.
+
+---
 
 ## 🏗️ Project Structure
 
@@ -121,7 +152,8 @@ react-ecommerce/
 │
 ├── public/
 │   ├── images/
-│   └── favicon.ico
+│   ├── favicon.ico
+│   └── favicon.svg
 │
 ├── src/
 │   ├── assets/
@@ -167,17 +199,30 @@ react-ecommerce/
 │   ├── App.jsx
 │   └── main.jsx
 │
+├── screenshots/
+│   ├── home.png
+│   ├── products.png
+│   ├── product-details.png
+│   ├── cart.png
+│   ├── wishlist.png
+│   ├── checkout.png
+│   └── mobile-view.png
+│
 ├── .gitignore
 ├── index.html
 ├── INSTALLATION.md
 ├── package.json
-├── vite.config.js
-└── README.md
+├── README.md
+└── vite.config.js
 ```
 
-*Adjust this structure to match the final files in your GitHub repository.*
+*The structure and screenshot filenames should match the files actually committed to your repository.*
+
+---
 
 ## ⚙️ Installation and Setup
+
+Follow these steps to run SmartCart locally.
 
 ### 1. Clone the Repository
 
@@ -203,72 +248,87 @@ npm install
 npm run dev
 ```
 
-### 5. Open in Browser
+### 5. Open the Application
 
-Open the local URL displayed in your terminal, usually:
+Visit the local development URL shown in your terminal. Usually:
 
-`http://localhost:5173/`
+http://localhost:5173/
+
+---
 
 ## 🚀 Production Build
 
-To generate an optimized production build:
+Generate an optimized production build:
 
 ```bash
 npm run build
 ```
 
-To preview the production build locally:
+Preview the production build locally:
 
 ```bash
 npm run preview
 ```
 
-The production files are generated inside the `dist/` directory.
+The optimized production files will be generated inside the `dist/` directory.
 
-## 🌐 Deployment
+---
+
+## 🌐 Live Deployment
 
 SmartCart is deployed using Netlify.
 
-**Live Application:**  
+**Live Application:**
+
 https://smartcart-store.netlify.app/
 
-## 📸 Screenshots
+---
 
-Add your actual application screenshots to a `screenshots/` folder in the repository.
+## 📸 Application Screenshots
 
-Suggested screenshots:
+Homepage
 
-| Screenshot | Description |
-|---|---|
-| `home.png` | SmartCart homepage |
-| `products.png` | Product listing page |
-| `product-details.png` | Product details |
-| `cart.png` | Shopping cart |
-| `wishlist.png` | Wishlist |
-| `checkout.png` | Checkout page |
-| `mobile-view.png` | Responsive mobile layout |
+Dahboard
 
-```
+Product Details
+
+Shopping 
+
+Wishlist
+
+shopcart
+
+
+---
 
 ## 🎯 Learning Outcomes
 
 Through this project, I gained practical experience in:
 
-- Developing reusable React components.
+- Building reusable components using React.
 - Working with functional components and React Hooks.
-- Fetching external API data.
-- Managing application state using Context API.
-- Implementing navigation using React Router.
-- Handling asynchronous operations and API errors.
-- Building responsive interfaces using CSS.
-- Organizing a React application into reusable modules.
-- Building and deploying a frontend application.
+- Fetching and displaying external API data.
+- Implementing asynchronous operations using JavaScript.
+- Managing shared application state using Context API.
+- Implementing client-side routing using React Router.
+- Handling loading and error states.
+- Creating interactive search and filtering functionality.
+- Developing responsive interfaces using CSS.
+- Organizing a React application using a modular folder structure.
+- Building and deploying a production-ready frontend application.
+- Managing project versions using Git and GitHub.
+
+---
 
 ## 🤖 AI Usage Disclosure
 
-AI tools were used as development assistance for understanding concepts, troubleshooting errors, and improving documentation. The application code and functionality were reviewed and tested during development.
+AI tools were used as development assistance for understanding concepts, debugging errors, improving implementation, and preparing project documentation.
 
-## 👩‍💻 Developed by
+The application was reviewed and tested during development, and the project helped strengthen my practical understanding of React development and API integration.
+
+---
+
+## 👩‍💻 Author
 
 **Kuchi Abhinaya**
 
@@ -278,4 +338,15 @@ GitHub: https://github.com/abhinayakuchi-source
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the live application and repository.
+## ⭐ Acknowledgements
+
+- [React](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [Fake Store API](https://fakestoreapi.com/)
+- [Netlify](https://www.netlify.com/)
+
+---
+
+**SmartCart – Shop Smarter, Shop Better! 🛍️**
+
+If you find this project interesting, feel free to explore the live application and GitHub repository.
