@@ -328,7 +328,7 @@ The application was reviewed and tested during development, and the project help
 
 ---
 
-## 👩‍💻 Author
+## 👩‍💻 Developed by
 
 **Kuchi Abhinaya**
 
